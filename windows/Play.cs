@@ -62,6 +62,7 @@ static class Toy
             case "fluff": { var p = Curve(13, 40, 32, 43, 39, 30, 32, 15); g.DrawGeometry(null, Line(shade, 6.5 + 17 * f), p); g.DrawGeometry(null, Line(fur, 5 + 17 * f), p); g.DrawLine(Line(two, 3 + 14 * f), new Point(33, 18), new Point(32, 14)); break; }
             case "edge": { double r = 13 + 4 * f; Oval(null, Line(B("000000", 0.22), 2.5 + 8 * f), 26, 26, r, r); Oval(null, Line(B(s.outline), 1 + 8 * f), 26, 26, r, r); Oval(fur, null, 26, 26, 12, 12); break; }
             case "size": Paw(0.45 + 0.6 * f); break;
+            case "distance": { Paw(0.45); double x = 37 + 8 * f; Oval(dark, null, x, 13, 3.5, 3.5); g.DrawLine(Line(dark, 2), new Point(30, 19), new Point(x - 4, 15)); break; }
             case "opacity": g.PushOpacity(0.15 + 0.85 * f); Paw(0.95); g.Pop(); break;
             case "volume": Oval(dark, null, 14, 26, 4 + 3 * f, 4 + 3 * f); for (int i = 0; i < 3; i++) { double x = 23 + i * 7, h = 7 + i * 4; g.DrawGeometry(null, Line(B(s.pupil, f > i * 0.33 ? 1 : 0.15), 4), Bow(x, 26 - h, x + 7, 26, x, 26 + h)); } break;
             case "coat": { var r = new Rect(8, 11, 36, 30); g.DrawRoundedRectangle(fur, rim, r, 12, 12); g.PushClip(new RectangleGeometry(r, 12, 12)); foreach (double x in new[] { 17.0, 26, 35 }) g.DrawGeometry(null, Line(two, 4.5), Bow(x + 3, 9, x - 4, 20, x + 1, 30)); g.Pop(); break; }

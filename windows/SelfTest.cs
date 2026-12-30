@@ -23,6 +23,9 @@ static class SelfTest
         var f = Fresh(); Check("settles to idle", f.anim.act == Act.idle, f.anim.act);
         var paw = Rig.ProjectGround(M.cos(f.anim.heading) * 33, M.sin(f.anim.heading) * 33);
         Check("paws rest on the pointer", M.hypot(f.pos.x + paw.x * 0.72 - 500, f.pos.y + paw.y * 0.72 - 501) < 2);
+        f = Fresh(); f.reach = 66; Go(1.5, f, (t, i) => At(500, 500));
+        var away = Rig.ProjectGround(M.cos(f.anim.heading) * 66, M.sin(f.anim.heading) * 66);
+        Check("the distance setting moves where it rests", M.hypot(f.pos.x + away.x * 0.72 - 500, f.pos.y + away.y * 0.72 - 501) < 2 && M.hypot(f.pos.x - 500, f.pos.y - 500) > 30, f.gap);
         foreach (var (n, x, y) in new[] { ("right", 900.0, 500.0), ("left", 100, 500), ("up", 500, 900), ("down", 500, 100) }) { f = Fresh(); var r = Go(0.6, f, (t, i) => At(x, y)); Check("runs " + n, r.Contains(Act.run)); Check("catches up " + n, M.hypot(f.pos.x - x, f.pos.y - y) < 45, f.gap); }
         foreach (var (n, a) in new[] { ("right", 0f), ("left", M.PI), ("up", M.PI / 2), ("down", -M.PI / 2) }) foreach (var v in new[] { 60.0, 150, 400 })
             { f = Fresh(); Go(1, f, (t, i) => At(500 + Math.Cos(a) * v * t, 500 + Math.Sin(a) * v * t)); Check($"faces {n} when going {n} at {v}", M.abs(M.wrapAngle(f.anim.heading - a)) < 0.3f, f.anim.heading); }
@@ -49,6 +52,7 @@ static class SelfTest
             Check("glides along while " + n, stalls == 0 && busy == 100 && far < 260, $"{stalls} stalls, {busy} frames, {far:0} away");
         }
         f = Fresh(); s = Go(60, f, (t, i) => At(500, 500)); Check("sits, then sleeps", s.Contains(Act.sit) && f.anim.act == Act.sleep); Check("wakes", Go(0.3, f, (t, i) => At(530, 500)).Contains(Act.wake));
+        f = Fresh(); f.reach = 99; Go(60, f, (t, i) => At(500, 500)); Check("sleeps far from the pointer", f.anim.act == Act.sleep, f.anim.act); Check("wakes from far away", Go(0.3, f, (t, i) => At(450, 500)).Contains(Act.wake));
         f = Fresh(); f.allowSleep = false; Check("no nap when off", !Go(60, f, (t, i) => At(500, 500)).Contains(Act.sleep));
         Follower Left(Plaything toy) { var q = Fresh(); q.toy = toy; return q; }
         f = Left(Plaything.yarn); Check("does not play too soon", !Go(8, f, (t, i) => At(500, 500)).Contains(Act.play)); s = Go(40, f, (t, i) => At(500, 500));
